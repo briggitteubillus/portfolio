@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Briggitte Ubillus | Diseñadora & Estratega de Marketing · Lima, Perú</title>
+  <meta name="description" content="Estratega creativa que fusiona diseño visual, branding y marketing digital para construir marcas con identidad y conversión. Lima, Perú." />
+  <meta name="keywords" content="diseñadora, marketing, branding, Lima, Perú, Briggitte Ubillus, diseño gráfico, UI/UX" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== TOKENS ===== */
+    :root {
+      --beige:    #F5F0EA;
+      --cacao:    #6e5845;
+      --borgona:  #693125;
+      --dorado:   #bd8f16;
+      --blanco:   #FAF8F5;
+      --texto:    #2e2319;
+      --gris:     #9a8f84;
+
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans:  'DM Sans', system-ui, sans-serif;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --transition: 0.6s var(--ease-out);
+    }
+
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background: var(--blanco);
+      color: var(--texto);
+      font-family: var(--font-sans);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ===== UTILITY ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    .section-label {
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--dorado);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .section-label::before {
+      content: '';
+      width: 2.5rem;
+      height: 1px;
+      background: var(--dorado);
+      display: block;
+    }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--dorado) 30%, var(--dorado) 70%, transparent);
+      opacity: 0.35;
+      margin: 0;
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.25rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.4s, box-shadow 0.4s, padding 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(250, 248, 245, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 1px 0 rgba(110,88,69,0.12);
+      padding: 0.9rem 2.5rem;
+    }
+    .nav-logo {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--texto);
+    }
+    .nav-logo span { color: var(--dorado); }
+    .nav-links {
+      display: flex;
+      gap: 2.25rem;
+      align-items: center;
+    }
+    .nav-links a {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 400;
+      color: var(--cacao);
+      transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--borgona); }
+    .nav-cta {
+      background: var(--borgona);
+      color: var(--blanco) !important;
+      padding: 0.5rem 1.25rem;
+      border-radius: 2px;
+      transition: background 0.25s !important;
+    }
+    .nav-cta:hover { background: var(--cacao) !important; }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--cacao);
+      transition: 0.3s;
+    }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(250,248,245,0.97);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      color: var(--texto);
+      letter-spacing: 0.04em;
+    }
+    .mobile-menu .close-btn {
+      position: absolute;
+      top: 1.5rem;
+      right: 2rem;
+      background: none;
+      border: none;
+      font-size: 1.75rem;
+      cursor: pointer;
+      color: var(--cacao);
+    }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-visual {
+      position: relative;
+      background: var(--cacao);
+      overflow: hidden;
+      order: 2;
+    }
+    .hero-bg-texture {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 80% at 60% 40%, #8a6a53 0%, #6e5845 45%, #3d2f22 100%);
+    }
+    .hero-grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(189,143,22,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(189,143,22,0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .hero-initials {
+      position: absolute;
+      bottom: -0.1em;
+      right: -0.05em;
+      font-family: var(--font-serif);
+      font-size: clamp(10rem, 20vw, 22rem);
+      font-weight: 300;
+      color: rgba(255,255,255,0.04);
+      line-height: 1;
+      user-select: none;
+      letter-spacing: -0.02em;
+    }
+    .hero-accent-line {
+      position: absolute;
+      top: 3rem;
+      left: 2.5rem;
+      width: 3rem;
+      height: 1px;
+      background: var(--dorado);
+    }
+    .hero-tag {
+      position: absolute;
+      top: 3rem;
+      left: 6rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(189,143,22,0.7);
+    }
+    .hero-photo-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-photo-circle {
+      width: clamp(200px, 40%, 300px);
+      height: clamp(200px, 40%, 300px);
+      border-radius: 50%;
+      border: 1px solid rgba(189,143,22,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .hero-photo-circle::before {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      border: 1px dashed rgba(189,143,22,0.18);
+    }
+    .hero-photo-inner {
+      width: 85%;
+      height: 85%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #8a6a53, #5a4032);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 3rem;
+      color: rgba(255,255,255,0.5);
+      font-weight: 300;
+      letter-spacing: 0.1em;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(5rem, 10vw, 9rem) clamp(2rem, 6vw, 5rem);
+      order: 1;
+      position: relative;
+      background: var(--blanco);
+    }
+    .hero-eyebrow {
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--dorado);
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 2rem;
+      height: 1px;
+      background: var(--dorado);
+    }
+    .hero-name {
+      font-family: var(--font-serif);
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--texto);
+      margin-bottom: 0.25em;
+    }
+    .hero-name em {
+      font-style: italic;
+      color: var(--borgona);
+    }
+    .hero-tagline {
+      font-family: var(--font-serif);
+      font-size: clamp(1rem, 1.5vw, 1.25rem);
+      font-weight: 300;
+      color: var(--cacao);
+      letter-spacing: 0.05em;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+    .hero-tagline span {
+      color: var(--dorado);
+    }
+    .hero-desc {
+      font-size: 0.92rem;
+      color: var(--gris);
+      max-width: 38ch;
+      line-height: 1.8;
+      margin-bottom: 2.75rem;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--borgona);
+      color: var(--blanco);
+      padding: 0.85rem 2rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.2s;
+      display: inline-block;
+      border-radius: 2px;
+    }
+    .btn-primary:hover { background: var(--cacao); transform: translateY(-1px); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--borgona);
+      padding: 0.85rem 2rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      border: 1px solid var(--borgona);
+      cursor: pointer;
+      transition: all 0.25s;
+      display: inline-block;
+      border-radius: 2px;
+    }
+    .btn-secondary:hover {
+      background: var(--borgona);
+      color: var(--blanco);
+    }
+
+    /* ===== SOBRE MÍ ===== */
+    #sobre-mi {
+      padding: clamp(5rem, 10vw, 9rem) clamp(1.5rem, 6vw, 5rem);
+      background: var(--beige);
+    }
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: clamp(3rem, 7vw, 6rem);
+      max-width: 1200px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    .sobre-left h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 1.75rem;
+      color: var(--texto);
+    }
+    .sobre-left h2 em {
+      font-style: italic;
+      color: var(--borgona);
+    }
+    .sobre-left p {
+      font-size: 0.95rem;
+      color: var(--cacao);
+      line-height: 1.9;
+      margin-bottom: 1.25rem;
+    }
+    .sobre-right {}
+    .timeline-title {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+      margin-bottom: 2.5rem;
+      color: var(--texto);
+    }
+    .timeline {
+      position: relative;
+      padding-left: 1.75rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.4rem;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--dorado), transparent);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.25rem;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -1.75rem;
+      top: 0.45rem;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--dorado);
+      box-shadow: 0 0 0 3px rgba(189,143,22,0.15);
+    }
+    .timeline-school {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--texto);
+      margin-bottom: 0.2rem;
+    }
+    .timeline-program {
+      font-size: 0.85rem;
+      color: var(--cacao);
+      margin-bottom: 0.15rem;
+    }
+    .timeline-detail {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: var(--dorado);
+      text-transform: uppercase;
+    }
+
+    /* ===== SERVICIOS ===== */
+    #servicios {
+      padding: clamp(5rem, 10vw, 9rem) clamp(1.5rem, 6vw, 5rem);
+      background: var(--blanco);
+    }
+    .section-header {
+      max-width: 1200px;
+      margin: 0 auto 4rem;
+    }
+    .section-header h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 4.5vw, 4rem);
+      font-weight: 300;
+      color: var(--texto);
+      line-height: 1.1;
+    }
+    .section-header h2 em {
+      font-style: italic;
+      color: var(--borgona);
+    }
+    .section-header p {
+      font-size: 0.92rem;
+      color: var(--gris);
+      margin-top: 1rem;
+      max-width: 55ch;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+      gap: 1.5px;
+      max-width: 1200px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, rgba(189,143,22,0.12), rgba(110,88,69,0.08));
+      border: 1px solid rgba(189,143,22,0.15);
+    }
+    .service-card {
+      background: var(--blanco);
+      padding: 2.5rem 2.25rem;
+      position: relative;
+      transition: background 0.3s;
+      cursor: default;
+    }
+    .service-card:hover { background: var(--beige); }
+    .service-card:hover .service-icon { color: var(--borgona); }
+    .service-icon {
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+      color: var(--dorado);
+      transition: color 0.3s;
+    }
+    .service-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--texto);
+      margin-bottom: 0.75rem;
+      line-height: 1.25;
+    }
+    .service-card p {
+      font-size: 0.85rem;
+      color: var(--gris);
+      line-height: 1.75;
+    }
+    .service-card .service-tags {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .service-tag {
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cacao);
+      border: 1px solid rgba(110,88,69,0.25);
+      padding: 0.2rem 0.6rem;
+      border-radius: 1px;
+    }
+
+    /* ===== PORTAFOLIO ===== */
+    #portafolio {
+      padding: clamp(5rem, 10vw, 9rem) clamp(1.5rem, 6vw, 5rem);
+      background: var(--beige);
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      max-width: 1200px;
+      margin: 0 auto 3rem;
+    }
+    .filter-btn {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border: 1px solid rgba(110,88,69,0.3);
+      background: transparent;
+      color: var(--cacao);
+      cursor: pointer;
+      transition: all 0.2s;
+      border-radius: 1px;
+      font-family: var(--font-sans);
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--borgona);
+      border-color: var(--borgona);
+      color: var(--blanco);
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+      gap: 1.75rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .project-card {
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      background: var(--blanco);
+      border: 1px solid rgba(189,143,22,0.1);
+      transition: transform 0.35s var(--ease-out), box-shadow 0.35s;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 50px rgba(110,88,69,0.12);
+    }
+    .project-thumb {
+      aspect-ratio: 4/3;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-thumb-bg {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.5s var(--ease-out);
+    }
+    .project-card:hover .project-thumb-bg { transform: scale(1.04); }
+    .project-thumb-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(46,35,25,0.7) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.5rem;
+    }
+    .project-card:hover .project-thumb-overlay { opacity: 1; }
+    .project-thumb-cta {
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--blanco);
+      border-bottom: 1px solid rgba(255,255,255,0.5);
+      padding-bottom: 2px;
+    }
+    .project-info { padding: 1.5rem 1.75rem; }
+    .project-cat {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--dorado);
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+    .project-info h3 {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: var(--texto);
+      margin-bottom: 0.5rem;
+    }
+    .project-info p {
+      font-size: 0.83rem;
+      color: var(--gris);
+      line-height: 1.65;
+    }
+
+    /* PROJECT MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(46,35,25,0.85);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      backdrop-filter: blur(4px);
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .modal {
+      background: var(--blanco);
+      max-width: 760px;
+      width: 100%;
+      max-height: 90svh;
+      overflow-y: auto;
+      position: relative;
+      transform: translateY(20px);
+      transition: transform 0.4s var(--ease-out);
+    }
+    .modal-overlay.open .modal { transform: none; }
+    .modal-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--gris);
+      z-index: 1;
+      transition: color 0.2s;
+    }
+    .modal-close:hover { color: var(--borgona); }
+    .modal-header {
+      aspect-ratio: 16/7;
+      position: relative;
+      overflow: hidden;
+    }
+    .modal-body { padding: 2.5rem; }
+    .modal-cat {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--dorado);
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+    }
+    .modal-body h2 {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--texto);
+      margin-bottom: 1.25rem;
+    }
+    .modal-body p {
+      font-size: 0.9rem;
+      color: var(--cacao);
+      line-height: 1.85;
+      margin-bottom: 1.25rem;
+    }
+    .modal-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(189,143,22,0.2);
+    }
+    .modal-meta-item label {
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--dorado);
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+    .modal-meta-item span {
+      font-size: 0.85rem;
+      color: var(--texto);
+    }
+
+    /* ===== HABILIDADES ===== */
+    #habilidades {
+      padding: clamp(5rem, 10vw, 9rem) clamp(1.5rem, 6vw, 5rem);
+      background: var(--blanco);
+    }
+    .skills-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+      gap: 3rem 5rem;
+    }
+    .skill-group h3 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--texto);
+      margin-bottom: 1.75rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(189,143,22,0.25);
+    }
+    .skill-items {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .skill-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .skill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--borgona);
+      flex-shrink: 0;
+    }
+    .skill-item span {
+      font-size: 0.87rem;
+      color: var(--cacao);
+    }
+
+    /* ===== CLIENTES ===== */
+    #clientes {
+      padding: 4rem clamp(1.5rem, 6vw, 5rem);
+      background: var(--beige);
+      text-align: center;
+    }
+    .clientes-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gris);
+      margin-bottom: 2.5rem;
+    }
+    .clientes-logos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 3rem 5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .cliente-logo {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      color: var(--cacao);
+      opacity: 0.65;
+      transition: opacity 0.25s;
+      text-transform: uppercase;
+    }
+    .cliente-logo:hover { opacity: 1; }
+
+    /* ===== CONTACTO ===== */
+    #contacto {
+      padding: clamp(5rem, 10vw, 9rem) clamp(1.5rem, 6vw, 5rem);
+      background: var(--texto);
+      color: var(--blanco);
+    }
+    .contacto-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: clamp(3rem, 7vw, 6rem);
+      align-items: start;
+    }
+    #contacto .section-label { color: var(--dorado); }
+    #contacto .section-label::before { background: var(--dorado); }
+    .contacto-left h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      color: var(--blanco);
+    }
+    .contacto-left h2 em {
+      font-style: italic;
+      color: var(--dorado);
+    }
+    .contacto-left p {
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+    .contacto-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .contacto-info-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .info-icon {
+      width: 2rem;
+      height: 2rem;
+      border: 1px solid rgba(189,143,22,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      color: var(--dorado);
+      flex-shrink: 0;
+    }
+    .info-text a, .info-text span {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.65);
+      transition: color 0.2s;
+      display: block;
+    }
+    .info-text a:hover { color: var(--dorado); }
+    .info-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--dorado);
+      margin-bottom: 0.15rem;
+    }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .form-group label {
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--blanco);
+      padding: 0.85rem 1rem;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 300;
+      outline: none;
+      transition: border-color 0.25s;
+      border-radius: 2px;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: rgba(189,143,22,0.5);
+    }
+    .form-group select option { background: var(--texto); }
+    .form-group textarea { resize: vertical; min-height: 130px; }
+    .btn-form {
+      background: var(--dorado);
+      color: var(--texto);
+      padding: 1rem 2rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: background 0.25s;
+      align-self: flex-start;
+      border-radius: 2px;
+    }
+    .btn-form:hover { background: #d4a31c; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #1a1009;
+      padding: 2.5rem clamp(1.5rem, 6vw, 5rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .footer-logo {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.05em;
+    }
+    .footer-logo span { color: var(--dorado); }
+    .footer-copy {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 0.05em;
+    }
+    .footer-socials {
+      display: flex;
+      gap: 1.5rem;
+    }
+    .footer-socials a {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      transition: color 0.2s;
+    }
+    .footer-socials a:hover { color: var(--dorado); }
+
+    /* ===== WHATSAPP FLOAT ===== */
+    .wa-float {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 90;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #25D366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+      transition: transform 0.25s, box-shadow 0.25s;
+      color: white;
+      font-size: 1.5rem;
+    }
+    .wa-float:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 28px rgba(37,211,102,0.45);
+    }
+
+    /* ===== PROJECT THUMBNAILS ===== */
+    .thumb-belora     { background: linear-gradient(135deg, #c9a678, #8a6a53); }
+    .thumb-atlanta    { background: linear-gradient(135deg, #3d2f22, #6e5845); }
+    .thumb-flyer      { background: linear-gradient(135deg, #693125, #3d2f22); }
+    .thumb-uiux       { background: linear-gradient(135deg, #2e4a5a, #3d7a8a); }
+    .thumb-linkedin   { background: linear-gradient(135deg, #0a3d62, #1e6f9f); }
+    .thumb-joyeria    { background: linear-gradient(135deg, #5a4a2a, #bd8f16); }
+
+    .thumb-belora .thumb-label,
+    .thumb-atlanta .thumb-label,
+    .thumb-flyer .thumb-label,
+    .thumb-uiux .thumb-label,
+    .thumb-linkedin .thumb-label,
+    .thumb-joyeria .thumb-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: clamp(1.25rem, 3vw, 2rem);
+      color: rgba(255,255,255,0.25);
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      font-style: italic;
+    }
+    .thumb-decoration {
+      position: absolute;
+      bottom: 1rem;
+      right: 1rem;
+      width: 3rem;
+      height: 3rem;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 50%;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-visual { order: 1; height: 45vw; min-height: 240px; }
+      .hero-content { order: 2; padding: 3rem 1.75rem; }
+      .hero-ctas { flex-direction: column; }
+      .btn-primary, .btn-secondary { text-align: center; }
+      .sobre-grid { grid-template-columns: 1fr; }
+      .contacto-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { flex-direction: column; text-align: center; }
+      .footer-socials { justify-content: center; }
+    }
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.25rem; }
+      nav.scrolled { padding: 0.8rem 1.25rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-initials { font-size: 40vw; }
+      .modal-meta { grid-template-columns: 1fr 1fr; }
+      .skill-items { grid-template-columns: 1fr; }
+      .wa-float { bottom: 1.25rem; right: 1.25rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">B<span>.</span>Ubillus</div>
+  <ul class="nav-links">
+    <li><a href="#sobre-mi">Sobre mí</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#portafolio">Portafolio</a></li>
+    <li><a href="#habilidades">Skills</a></li>
+    <li><a href="#contacto" class="nav-cta">Contacto</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-btn" onclick="toggleMenu()">✕</button>
+  <a href="#sobre-mi"  onclick="toggleMenu()">Sobre mí</a>
+  <a href="#servicios" onclick="toggleMenu()">Servicios</a>
+  <a href="#portafolio" onclick="toggleMenu()">Portafolio</a>
+  <a href="#habilidades" onclick="toggleMenu()">Skills</a>
+  <a href="#contacto"  onclick="toggleMenu()">Contacto</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Lima, Perú · Disponible para proyectos</div>
+    <h1 class="hero-name">Briggitte<br><em>Ubillus</em></h1>
+    <p class="hero-tagline">Diseño con propósito <span>·</span> Marketing con resultados</p>
+    <p class="hero-desc">Estratega creativa que fusiona diseño visual, branding y marketing digital para construir marcas con identidad y conversión.</p>
+    <div class="hero-ctas">
+      <a href="#portafolio" class="btn-primary">Ver mi trabajo</a>
+      <a href="#contacto" class="btn-secondary">Hablemos</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-bg-texture"></div>
+    <div class="hero-grid-overlay"></div>
+    <div class="hero-initials">BU</div>
+    <div class="hero-accent-line"></div>
+    <div class="hero-tag">Diseñadora & Estratega</div>
+    <div class="hero-photo-placeholder">
+      <div class="hero-photo-circle">
+        <div class="hero-photo-inner">BU</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SOBRE MÍ -->
+<section id="sobre-mi">
+  <div class="sobre-grid">
+    <div class="sobre-left">
+      <div class="section-label reveal">Sobre mí</div>
+      <h2 class="reveal reveal-delay-1">El diseño es<br><em>intención</em></h2>
+      <p class="reveal reveal-delay-2">
+        Soy diseñadora gráfica y estratega de marketing con una visión que combina estética e impacto comercial. Creo en que cada marca merece una identidad que la diferencie, que conecte con su audiencia y que convierta.
+      </p>
+      <p class="reveal reveal-delay-2">
+        Mi trabajo vive en la intersección del arte y la estrategia: donde la belleza visual encuentra el propósito de negocio. Trabajo con marcas que quieren construir algo duradero, no solo visible.
+      </p>
+    </div>
+    <div class="sobre-right">
+      <p class="timeline-title reveal">Formación</p>
+      <div class="timeline">
+        <div class="timeline-item reveal reveal-delay-1">
+          <div class="timeline-school">ISIL</div>
+          <div class="timeline-program">Marketing Estratégico</div>
+          <div class="timeline-detail">Estrategia · Branding · Mercado</div>
+        </div>
+        <div class="timeline-item reveal reveal-delay-2">
+          <div class="timeline-school">SENATI</div>
+          <div class="timeline-program">Diseño de Moda</div>
+          <div class="timeline-detail">Estética · Construcción · Tendencias</div>
+        </div>
+        <div class="timeline-item reveal reveal-delay-3">
+          <div class="timeline-school">The Style Institute</div>
+          <div class="timeline-program">Imagen Personal & Consultoría</div>
+          <div class="timeline-detail">Identidad · Asesoría · Estilismo</div>
+        </div>
+        <div class="timeline-item reveal reveal-delay-4">
+          <div class="timeline-school">Instituto Británico</div>
+          <div class="timeline-program">Inglés — Nivel Avanzado</div>
+          <div class="timeline-detail">Comunicación · Clientes globales</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="section-header">
+    <div class="section-label reveal">Servicios</div>
+    <h2 class="reveal reveal-delay-1">Lo que puedo<br><em>hacer por ti</em></h2>
+    <p class="reveal reveal-delay-2">Desde la identidad visual hasta la estrategia de crecimiento, cada servicio está diseñado para que tu marca tenga presencia y resultados.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">◆</div>
+      <h3>Diseño Gráfico & Branding</h3>
+      <p>Construyo identidades visuales que representan la esencia de tu marca con coherencia y elegancia.</p>
+      <div class="service-tags">
+        <span class="service-tag">Logotipos</span>
+        <span class="service-tag">Paletas</span>
+        <span class="service-tag">Guías de marca</span>
+        <span class="service-tag">Catálogos</span>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon">▶</div>
+      <h3>Creación de Contenido Digital</h3>
+      <p>Contenido audiovisual estratégico que genera comunidad y posiciona tu marca en redes sociales.</p>
+      <div class="service-tags">
+        <span class="service-tag">Reels</span>
+        <span class="service-tag">Carruseles</span>
+        <span class="service-tag">Feed strategy</span>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon">⬡</div>
+      <h3>Diseño UI/UX & Web</h3>
+      <p>Interfaces digitales que combinan usabilidad con la identidad visual de tu marca.</p>
+      <div class="service-tags">
+        <span class="service-tag">Prototipos</span>
+        <span class="service-tag">Wireframes</span>
+        <span class="service-tag">UI Design</span>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">◎</div>
+      <h3>Fotografía & Dirección de Arte</h3>
+      <p>Narrativa visual que cuenta la historia de tu producto con intención y estética editorial.</p>
+      <div class="service-tags">
+        <span class="service-tag">Foto producto</span>
+        <span class="service-tag">Estilismo</span>
+        <span class="service-tag">Social media</span>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon">↗</div>
+      <h3>Estrategia de Marketing</h3>
+      <p>Posicionamiento de marca, social selling y análisis de mercado para crecer con propósito.</p>
+      <div class="service-tags">
+        <span class="service-tag">Social selling</span>
+        <span class="service-tag">LinkedIn growth</span>
+        <span class="service-tag">Análisis</span>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon">⊞</div>
+      <h3>Gestión de Cuentas & B2B</h3>
+      <p>Key Account Management y desarrollo comercial para relaciones de negocio estratégicas.</p>
+      <div class="service-tags">
+        <span class="service-tag">KAM</span>
+        <span class="service-tag">B2B</span>
+        <span class="service-tag">Proyectos</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PORTAFOLIO -->
+<section id="portafolio">
+  <div class="section-header">
+    <div class="section-label reveal">Portafolio</div>
+    <h2 class="reveal reveal-delay-1">Proyectos que<br><em>hablan por sí solos</em></h2>
+  </div>
+  <div class="filter-bar reveal">
+    <button class="filter-btn active" onclick="filterProjects('all', this)">Todos</button>
+    <button class="filter-btn" onclick="filterProjects('branding', this)">Branding</button>
+    <button class="filter-btn" onclick="filterProjects('digital', this)">Digital</button>
+    <button class="filter-btn" onclick="filterProjects('uiux', this)">UI/UX</button>
+    <button class="filter-btn" onclick="filterProjects('foto', this)">Fotografía</button>
+  </div>
+  <div class="projects-grid" id="projectsGrid">
+
+    <div class="project-card reveal" data-cat="branding" onclick="openModal('belora')">
+      <div class="project-thumb">
+        <div class="project-thumb-bg thumb-belora">
+          <div class="thumb-label">Belora</div>
+          <div class="thumb-decoration"></div>
+        </div>
+        <div class="project-thumb-overlay"><span class="project-thumb-cta">Ver proyecto</span></div>
+      </div>
+      <div class="project-info">
+        <div class="project-cat">Branding Completo</div>
+        <h3>Belora Bags</h3>
+        <p>Identidad visual completa para marca de accesorios femeninos: concepto, tipografía, paleta y social media.</p>
+      </div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-1" data-cat="branding" onclick="openModal('atlanta')">
+      <div class="project-thumb">
+        <div class="project-thumb-bg thumb-atlanta">
+          <div class="thumb-label">Atlanta</div>
+          <div class="thumb-decoration"></div>
+        </div>
+        <div class="project-thumb-overlay"><span class="project-thumb-cta">Ver proyecto</span></div>
+      </div>
+      <div class="project-info">
+        <div class="project-cat">Branding Editorial B2B</div>
+        <h3>Catálogo Confecciones Atlanta</h3>
+        <p>Diseño editorial y branding textil para catálogo corporativo B2B de empresa líder en confecciones.</p>
+      </div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-2" data-cat="digital" onclick="openModal('flyer')">
+      <div class="project-thumb">
+        <div class="project-thumb-bg thumb-flyer">
+          <div class="thumb-label">Industrial</div>
+          <div class="thumb-decoration"></div>
+        </div>
+        <div class="project-thumb-overlay"><span class="project-thumb-cta">Ver proyecto</span></div>
+      </div>
+      <div class="project-info">
+        <div class="project-cat">Comunicación B2B</div>
+        <h3>Flyer Sector Industrial</h3>
+        <p>Diseño de comunicación visual para sector industrial: claridad, impacto y posicionamiento B2B.</p>
+      </div>
+    </div>
+
+    <div class="project-card reveal" data-cat="uiux" onclick="openModal('uiux')">
+      <div class="project-thumb">
+        <div class="project-thumb-bg thumb-uiux">
+          <div class="thumb-label">UI/UX</div>
+          <div class="thumb-decoration"></div>
+        </div>
+        <div class="project-thumb-overlay"><span class="project-thumb-cta">Ver proyecto</span></div>
+      </div>
+      <div class="project-info">
+        <div class="project-cat">Diseño de Interfaz</div>
+        <h3>Prototipo Web UI/UX</h3>
+        <p>Diseño de interfaz centrado en el usuario, con arquitectura de información clara y experiencia fluida.</p>
+      </div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-1" data-cat="digital" onclick="openModal('linkedin')">
+      <div class="project-thumb">
+        <div class="project-thumb-bg thumb-linkedin">
+          <div class="thumb-label">LinkedIn</div>
+          <div class="thumb-decoration"></div>
+        </div>
+        <div class="project-thumb-overlay"><span class="project-thumb-cta">Ver proyecto</span></div>
+      </div>
+      <div class="project-info">
+        <div class="project-cat">Estrategia Digital</div>
+        <h3>LinkedIn Growth Strategy</h3>
+        <p>Estrategia de contenido y marca personal en LinkedIn: posicionamiento profesional y generación de oportunidades.</p>
+      </div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-2" data-cat="foto" onclick="openModal('joyeria')">
+      <div class="project-thumb">
+        <div class="project-thumb-bg thumb-joyeria">
+          <div class="thumb-label">Joyería</div>
+          <div class="thumb-decoration"></div>
+        </div>
+        <div class="project-thumb-overlay"><span class="project-thumb-cta">Ver proyecto</span></div>
+      </div>
+      <div class="project-info">
+        <div class="project-cat">Dirección de Arte & Fotografía</div>
+        <h3>Marca de Joyería</h3>
+        <p>Dirección de arte y fotografía de producto para marca de joyería fina: narrativa visual de lujo accesible.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HABILIDADES -->
+<section id="habilidades">
+  <div class="section-header" style="max-width:1200px; margin: 0 auto 3.5rem;">
+    <div class="section-label reveal">Arsenal</div>
+    <h2 class="reveal reveal-delay-1">Herramientas &<br><em>habilidades</em></h2>
+  </div>
+  <div class="skills-wrapper">
+    <div class="skill-group reveal">
+      <h3>Diseño & Visuales</h3>
+      <div class="skill-items">
+        <div class="skill-item"><div class="skill-dot"></div><span>Photoshop</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span>Illustrator</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span>InDesign</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span>Lightroom</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span>Figma</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span>Canva Pro</span></div>
+      </div>
+    </div>
+    <div class="skill-group reveal reveal-delay-1">
+      <h3>Video & Contenido</h3>
+      <div class="skill-items">
+        <div class="skill-item"><div class="skill-dot"></div><span>Premiere Pro</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span>After Effects</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span>CapCut</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span>DaVinci Resolve</span></div>
+      </div>
+    </div>
+    <div class="skill-group reveal reveal-delay-2">
+      <h3>Estrategia & Gestión</h3>
+      <div class="skill-items">
+        <div class="skill-item"><div class="skill-dot"></div><span>Notion</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span>Wix Studio</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span>WGSN</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span>Meta Business</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span>LinkedIn Ads</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span>Google Analytics</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTES -->
+<section id="clientes">
+  <div class="clientes-label reveal">Han confiado en mi trabajo</div>
+  <div class="clientes-logos">
+    <div class="cliente-logo reveal">Confecciones Atlanta</div>
+    <div class="cliente-logo reveal reveal-delay-1">Pug Kids</div>
+    <div class="cliente-logo reveal reveal-delay-2">Silvia Fashion</div>
+    <div class="cliente-logo reveal reveal-delay-3">Belora Bags</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="contacto-grid">
+    <div class="contacto-left">
+      <div class="section-label reveal">Contacto</div>
+      <h2 class="reveal reveal-delay-1">Conectemos y creemos algo <em>increíble juntos</em></h2>
+      <p class="reveal reveal-delay-2">Si tienes un proyecto en mente o quieres hablar sobre cómo puedo ayudar a tu marca, estoy disponible para nuevos proyectos.</p>
+      <div class="contacto-info reveal reveal-delay-3">
+        <div class="contacto-info-item">
+          <div class="info-icon">✆</div>
+          <div class="info-text">
+            <div class="info-label">Teléfono</div>
+            <a href="tel:+51951025931">+51 951 025 931</a>
+          </div>
+        </div>
+        <div class="contacto-info-item">
+          <div class="info-icon">@</div>
+          <div class="info-text">
+            <div class="info-label">Email</div>
+            <a href="mailto:briggitte28ubillus@gmail.com">briggitte28ubillus@gmail.com</a>
+          </div>
+        </div>
+        <div class="contacto-info-item">
+          <div class="info-icon">in</div>
+          <div class="info-text">
+            <div class="info-label">LinkedIn</div>
+            <a href="https://linkedin.com/in/briggitteubillus" target="_blank">@briggitteubillus</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contacto-right reveal reveal-delay-2">
+      <form class="contact-form" onsubmit="submitForm(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre</label>
+            <input type="text" placeholder="Tu nombre" required />
+          </div>
+          <div class="form-group">
+            <label>Correo</label>
+            <input type="email" placeholder="tu@email.com" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Tipo de proyecto</label>
+          <select>
+            <option value="">Seleccionar...</option>
+            <option>Diseño Gráfico & Branding</option>
+            <option>Contenido Digital</option>
+            <option>Diseño UI/UX & Web</option>
+            <option>Fotografía & Dirección de Arte</option>
+            <option>Estrategia de Marketing</option>
+            <option>Gestión B2B</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mensaje</label>
+          <textarea placeholder="Cuéntame sobre tu proyecto o idea..."></textarea>
+        </div>
+        <button type="submit" class="btn-form">Enviar mensaje →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">B<span>.</span>Ubillus</div>
+  <div class="footer-copy">© 2025 Briggitte Ubillus · Lima, Perú</div>
+  <div class="footer-socials">
+    <a href="https://linkedin.com/in/briggitteubillus" target="_blank">LinkedIn</a>
+    <a href="https://instagram.com" target="_blank">Instagram</a>
+    <a href="mailto:briggitte28ubillus@gmail.com">Email</a>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-float" href="https://wa.me/51951025931" target="_blank" aria-label="WhatsApp" title="Escríbeme por WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.553 4.122 1.524 5.857L0 24l6.334-1.497A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.891 0-3.657-.503-5.189-1.382l-.371-.22-3.858.912.958-3.754-.24-.384A9.946 9.946 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+  </svg>
+</a>
+
+<!-- PROJECT MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOnBg(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-header" id="modalHeader"></div>
+    <div class="modal-body">
+      <div class="modal-cat" id="modalCat"></div>
+      <h2 id="modalTitle"></h2>
+      <p id="modalDesc"></p>
+      <p id="modalDesc2"></p>
+      <div class="modal-meta">
+        <div class="modal-meta-item">
+          <label>Rol</label>
+          <span id="modalRol"></span>
+        </div>
+        <div class="modal-meta-item">
+          <label>Herramientas</label>
+          <span id="modalTools"></span>
+        </div>
+        <div class="modal-meta-item">
+          <label>Resultado</label>
+          <span id="modalResult"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // NAV SCROLL
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // MOBILE MENU
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // SCROLL REVEAL
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // FILTER
+  function filterProjects(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.project-card').forEach(card => {
+      const match = cat === 'all' || card.dataset.cat === cat;
+      card.style.display = match ? '' : 'none';
+    });
+  }
+
+  // MODAL DATA
+  const projects = {
+    belora: {
+      cat: 'Branding Completo',
+      title: 'Belora Bags',
+      bg: 'linear-gradient(135deg, #c9a678, #8a6a53)',
+      desc: 'Desarrollo de identidad visual completa para Belora Bags, una marca de accesorios femeninos que buscaba posicionarse en el segmento premium del mercado local.',
+      desc2: 'El proyecto abarcó desde el concepto de marca y naming visual, hasta la paleta de colores, selección tipográfica, diseño de logotipo, aplicaciones de marca y estrategia de contenido para redes sociales.',
+      rol: 'Brand Designer & Directora de Arte',
+      tools: 'Illustrator, Photoshop, Lightroom, InDesign',
+      result: 'Identidad de marca coherente y visual de alto impacto en Instagram'
+    },
+    atlanta: {
+      cat: 'Branding Editorial B2B',
+      title: 'Catálogo Corporativo · Confecciones Atlanta',
+      bg: 'linear-gradient(135deg, #3d2f22, #6e5845)',
+      desc: 'Diseño editorial completo del catálogo corporativo de Confecciones Atlanta, empresa textil con presencia B2B en el mercado peruano.',
+      desc2: 'El catálogo requería comunicar la propuesta de valor de la empresa a clientes corporativos con un lenguaje visual serio, profesional y sofisticado. Se trabajó la diagramación, selección fotográfica y narrativa de producto.',
+      rol: 'Diseñadora Editorial & Brand Strategist',
+      tools: 'InDesign, Illustrator, Photoshop',
+      result: 'Catálogo utilizado activamente en visitas comerciales B2B'
+    },
+    flyer: {
+      cat: 'Comunicación B2B',
+      title: 'Flyer Sector Industrial',
+      bg: 'linear-gradient(135deg, #693125, #3d2f22)',
+      desc: 'Diseño de pieza de comunicación para empresa del sector industrial dirigida a clientes B2B. El reto fue crear un material visualmente impactante sin perder la seriedad que requiere el sector.',
+      desc2: 'Se trabajó con una paleta sobria y tipografía técnica, combinando elementos visuales que transmiten precisión, confianza y capacidad operativa.',
+      rol: 'Diseñadora Gráfica & Comunicación Visual',
+      tools: 'Illustrator, Photoshop',
+      result: 'Pieza de alto impacto para presentaciones comerciales'
+    },
+    uiux: {
+      cat: 'Diseño de Interfaz UI/UX',
+      title: 'Prototipo Web UI/UX',
+      bg: 'linear-gradient(135deg, #2e4a5a, #3d7a8a)',
+      desc: 'Diseño de prototipo web con enfoque en experiencia de usuario, arquitectura de información clara y consistencia visual alineada a la identidad de marca del cliente.',
+      desc2: 'El proceso incluyó wireframes de baja fidelidad, definición de flujos de usuario y diseño de alta fidelidad en Figma, con especificaciones para desarrollo.',
+      rol: 'UI/UX Designer',
+      tools: 'Figma, Adobe XD, Illustrator',
+      result: 'Prototipo funcional aprobado por stakeholders para desarrollo'
+    },
+    linkedin: {
+      cat: 'Estrategia Digital',
+      title: 'LinkedIn Growth Strategy',
+      bg: 'linear-gradient(135deg, #0a3d62, #1e6f9f)',
+      desc: 'Desarrollo e implementación de estrategia de contenido y marca personal en LinkedIn para posicionamiento profesional y generación de oportunidades comerciales.',
+      desc2: 'La estrategia incluyó definición de voz de marca, calendario editorial, diseño de piezas visuales para publicaciones y análisis de métricas para optimización continua.',
+      rol: 'Estratega de Marketing Digital & Diseñadora de Contenido',
+      tools: 'Canva Pro, Notion, Meta Business Suite, LinkedIn Analytics',
+      result: '+300% de alcance orgánico y crecimiento sostenido de red'
+    },
+    joyeria: {
+      cat: 'Dirección de Arte & Fotografía',
+      title: 'Marca de Joyería',
+      bg: 'linear-gradient(135deg, #5a4a2a, #bd8f16)',
+      desc: 'Dirección de arte y fotografía de producto para marca de joyería fina, con enfoque en comunicar lujo accesible a través de imágenes editoriales para redes sociales.',
+      desc2: 'Se planificaron las sesiones de fotografía, el estilismo de producto y los fondos y props que reflejan la identidad de la marca. Edición e integración en el plan de contenido de la marca.',
+      rol: 'Directora de Arte, Fotógrafa & Estilista',
+      tools: 'Lightroom, Photoshop, Cámara profesional',
+      result: 'Galería de imágenes editoriales de alta calidad para social media'
+    }
+  };
+
+  function openModal(key) {
+    const p = projects[key];
+    document.getElementById('modalHeader').style.background = p.bg;
+    document.getElementById('modalCat').textContent = p.cat;
+    document.getElementById('modalTitle').textContent = p.title;
+    document.getElementById('modalDesc').textContent = p.desc;
+    document.getElementById('modalDesc2').textContent = p.desc2;
+    document.getElementById('modalRol').textContent = p.rol;
+    document.getElementById('modalTools').textContent = p.tools;
+    document.getElementById('modalResult').textContent = p.result;
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function closeModalOnBg(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  // FORM
+  function submitForm(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.btn-form');
+    btn.textContent = '✓ ¡Mensaje enviado!';
+    btn.style.background = '#4a7c5c';
+    setTimeout(() => {
+      btn.textContent = 'Enviar mensaje →';
+      btn.style.background = '';
+      e.target.reset();
+    }, 3000);
+  }
+</script>
+</body>
+</html>
